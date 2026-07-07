@@ -1,0 +1,31 @@
+# Seed2.0 LLM Configuration
+# Copy this file to ~/.config/seed2.0/llm.yaml and configure your API keys
+
+default_backend: openai
+
+backends:
+  openai:
+    api_url: "https://api.openai.com/v1/chat/completions"
+    api_key: "${OPENAI_API_KEY}"
+    model: "gpt-4-turbo"
+    max_tokens: 4096
+    
+  claude:
+    api_url: "https://api.anthropic.com/v1/messages"
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4096
+    
+  gemini:
+    api_url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    api_key: "${GOOGLE_API_KEY}"
+    model: "gemini-2.0-flash"
+    
+  ollama:
+    api_url: "http://localhost:11434/api/generate"
+    model: "llama3"
+    
+  custom:
+    api_url: "${CUSTOM_LLM_URL}"
+    api_key: "${CUSTOM_LLM_KEY}"
+    model: "${CUSTOM_LLM_MODEL}"
